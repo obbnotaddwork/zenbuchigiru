@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>ぜんぶちぎる</title>
+<title>ぜんぶちぎる（テストばん）</title>
 <meta name="description" content="ミシン目を ゆびで なぞって、ぴりっと ちぎる。ちぎった券で 地球一周を めざす、むだな ゲーム。">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6DXZ541Y2X"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-6DXZ541Y2X');</script>
@@ -117,7 +117,19 @@ body{display:flex;justify-content:center}
 /* ---- タイトル ---- */
 #splash{position:absolute;inset:0;z-index:20;background:var(--desk);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;cursor:pointer;touch-action:none}
 #splash::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,rgba(255,240,210,.45),transparent 60%);pointer-events:none}
-#spSvg{position:relative;width:min(82%,340px);height:auto;overflow:visible;animation:spIn .6s cubic-bezier(.2,1.4,.4,1)}
+.sp-logo{position:relative;width:min(82%,340px)}
+#spSvg{position:relative;width:100%;height:auto;overflow:visible;animation:spIn .6s cubic-bezier(.2,1.4,.4,1);display:block}
+.sp-stamp{position:absolute;right:-4%;top:-6%;font-family:var(--pop);color:var(--red);border:3px solid var(--red);border-radius:10px;padding:6px 9px 4px;text-align:center;line-height:1.15;font-size:15px;transform:rotate(12deg);background:rgba(251,246,234,.55);box-shadow:inset 0 0 0 2px rgba(251,246,234,.6),inset 0 0 0 4px var(--red);opacity:.9;animation:stIn .35s .55s cubic-bezier(.3,1.6,.5,1) both;pointer-events:none}
+.sp-stamp small{display:block;font-size:10px;letter-spacing:1px}
+@keyframes stIn{from{opacity:0;transform:rotate(12deg) scale(1.8)}}
+#testNote{position:absolute;inset:0;z-index:15;display:none;align-items:center;justify-content:center;background:rgba(58,47,37,.28)}
+#testNote.on{display:flex}
+#testNote .card{position:relative;width:min(78%,290px);background:#fffbe6;padding:22px 20px 16px;box-shadow:4px 6px 0 rgba(70,45,20,.22);transform:rotate(-2deg);text-align:center;color:var(--ink);animation:fbIn .45s cubic-bezier(.2,1.5,.4,1)}
+#testNote .card::before{content:"";position:absolute;left:50%;top:-8px;width:56px;height:16px;margin-left:-28px;background:rgba(160,205,190,.75);transform:rotate(3deg)}
+#testNote h2{margin:0 0 8px;font-family:var(--pop);font-weight:400;font-size:19px;color:var(--red)}
+#testNote p{margin:0 0 14px;font-weight:900;font-size:12.5px;line-height:1.75;color:#5b4a38}
+#testNote button{border:none;background:var(--ink);color:var(--paper);font-family:var(--pop);font-size:14px;padding:9px 22px 8px;border-radius:999px;cursor:pointer;box-shadow:2px 3px 0 rgba(70,45,20,.25)}
+#testNote button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @keyframes spIn{from{opacity:0;transform:translateY(-24px) rotate(-4deg)}}
 .sp-tap{position:relative;font-family:var(--pop);font-size:15px;color:var(--ink);background:var(--paper);padding:9px 18px 8px;border-radius:999px;box-shadow:2px 3px 0 rgba(70,45,20,.22);animation:spB 1.4s ease-in-out infinite}
 @keyframes spB{50%{transform:translateY(-4px)}}
@@ -143,9 +155,10 @@ body{display:flex;justify-content:center}
   <div id="buffs"></div>
   <div id="glow"></div>
   <div id="toast"></div>
+  <div id="testNote" role="dialog" aria-label="テストばんの おしらせ"><div class="card"><h2>これは テストばん です</h2><p>きろくが きえたり、<br>ねだんが かわったり します。<br>きになる ところは<br>「かんそう」で おしえてね。</p><button id="testOk">わかった</button></div></div>
   <button id="fbtag" aria-label="かんそうを おくる">かんそう おしえて？<span class="x" aria-label="とじる">×</span></button>
   <button id="share" aria-label="きろくを シェアする"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7" fill="none" stroke="#fbf6ea" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>シェア</button>
-  <div id="splash" role="button" aria-label="タップして はじめる"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 440" id="spSvg">
+  <div id="splash" role="button" aria-label="タップして はじめる"><div class="sp-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 440" id="spSvg">
   <g transform="translate(6 7)" opacity=".18"><path d="M46,30 L374,30 Q390,30 390,46 L390,190 L382,190 A7,7 0 0 0 368,190 L360,190 A7,7 0 0 0 346,190 L338,190 A7,7 0 0 0 324,190 L316,190 A7,7 0 0 0 302,190 L294,190 A7,7 0 0 0 280,190 L272,190 A7,7 0 0 0 258,190 L250,190 A7,7 0 0 0 236,190 L228,190 A7,7 0 0 0 214,190 L206,190 A7,7 0 0 0 192,190 L184,190 A7,7 0 0 0 170,190 L162,190 A7,7 0 0 0 148,190 L140,190 A7,7 0 0 0 126,190 L118,190 A7,7 0 0 0 104,190 L96,190 A7,7 0 0 0 82,190 L74,190 A7,7 0 0 0 60,190 L52,190 A7,7 0 0 0 38,190 L30,190 L30,46 Q30,30 46,30 Z" fill="#3a2f25"/></g>
   <path d="M46,30 L374,30 Q390,30 390,46 L390,190 L382,190 A7,7 0 0 0 368,190 L360,190 A7,7 0 0 0 346,190 L338,190 A7,7 0 0 0 324,190 L316,190 A7,7 0 0 0 302,190 L294,190 A7,7 0 0 0 280,190 L272,190 A7,7 0 0 0 258,190 L250,190 A7,7 0 0 0 236,190 L228,190 A7,7 0 0 0 214,190 L206,190 A7,7 0 0 0 192,190 L184,190 A7,7 0 0 0 170,190 L162,190 A7,7 0 0 0 148,190 L140,190 A7,7 0 0 0 126,190 L118,190 A7,7 0 0 0 104,190 L96,190 A7,7 0 0 0 82,190 L74,190 A7,7 0 0 0 60,190 L52,190 A7,7 0 0 0 38,190 L30,190 L30,46 Q30,30 46,30 Z" fill="#fbf6ea" stroke="#3a2f25" stroke-width="5" stroke-linejoin="round"/>
   <text x="210" y="64" text-anchor="middle" font-size="15" fill="#a8957a" font-family="Mochiy Pop One, Hiragino Maru Gothic ProN, sans-serif" letter-spacing="3">No.000001</text>
@@ -156,7 +169,7 @@ body{display:flex;justify-content:center}
     <text x="210" y="294" text-anchor="middle" font-size="96" fill="#e2574c" font-family="Mochiy Pop One, Hiragino Maru Gothic ProN, sans-serif">ちぎる</text>
   </g></g>
   <rect x="16" y="200" width="12" height="8" rx="1.5" fill="#fbf6ea" stroke="#3a2f25" stroke-width="2" transform="rotate(24 22 204)"/><rect x="4" y="232" width="8" height="6" rx="1.5" fill="#fbf6ea" stroke="#3a2f25" stroke-width="2" transform="rotate(-18 8 235)"/><rect x="396" y="168" width="10" height="7" rx="1.5" fill="#e5b53a" stroke="#3a2f25" stroke-width="2" transform="rotate(40 401 171.5)"/>
-</svg><div class="sp-tap">タップして はじめる</div><div class="sp-cnt" id="spCnt"></div><div class="sp-note">アクセス解析（Google アナリティクス・Cloudflare）を つかっています</div></div>
+</svg><div class="sp-stamp">テストばん<small>v0.1</small></div></div><div class="sp-tap">タップして はじめる</div><div class="sp-cnt" id="spCnt"></div><div class="sp-note">アクセス解析（Google アナリティクス・Cloudflare）を つかっています</div></div>
   <svg id="vw" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid meet" style="display:none"></svg>
   <nav id="tabs">
     <button data-v="tear" class="on" aria-label="ちぎる"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="6" cy="18" r="3.4" fill="none" stroke="#3a2f25" stroke-width="2.2"/><circle cx="18" cy="18" r="3.4" fill="none" stroke="#3a2f25" stroke-width="2.2"/><path d="M8.5 15.5 L18 3 M15.5 15.5 L6 3" stroke="#3a2f25" stroke-width="2.2" stroke-linecap="round"/></svg>ちぎる</button>
@@ -265,7 +278,7 @@ const hFing=S('g',{},hand);
  S('rect',{x:-5.5,y:-1,width:11,height:30,rx:5.5,fill:sk,stroke:ink,'stroke-width':sw},g);
  S('rect',{x:-3,y:1,width:6,height:7,rx:3,fill:'#f2dccb'},g);
  S('rect',{x:-6,y:43,width:29,height:9,rx:3,fill:'#e2574c',stroke:ink,'stroke-width':sw},g)}
-let failStreak=0,playSec=0,fbDone=false,fbClosed=false;
+let failStreak=0,playSec=0,fbDone=false,fbClosed=false,testSeen=false;
 
 /* ---------- 券 ---------- */
 let odachin=0,up={scissors:0,layers:0,long:0,punch:0,auto:0},owned={default:true},charges=0;
@@ -741,8 +754,8 @@ function badges(){const grams=count*GRAM,ci=(c=>c<0?TGT.length:c)(TGT.findIndex(
   if(tabBtns.shop){const a=affordable();if(view==='shop'){if(shopSeen.join()!==a.join()){shopSeen=a}}set(tabBtns.shop,view!=='shop'&&a.some(k=>!shopSeen.includes(k)))}}
 function affordable(){return UPS.filter(u=>{const p=nextPrice(u);return p!=null&&odachin>=p}).map(u=>u.k+up[u.k])}
 /* 保存（この端末だけ） */
-function save(){try{localStorage.setItem('mishin_v1',JSON.stringify({count,meters,mi,seenWt,seenLen,odachin,up,owned,voiceSel,buffs,paper,calOwned,calDays,calStart,seenTime,shopSeen,playSec:Math.round(playSec),fbDone,fbClosed,ts:Date.now()}))}catch(e){}}
-(function load(){try{const d=JSON.parse(localStorage.getItem('mishin_v1')||'null');if(d){count=d.count||0;meters=d.meters||0;mi=d.mi||0;seenWt=d.seenWt||0;seenLen=d.seenLen||0;odachin=d.odachin||0;if(d.up)up=Object.assign(up,d.up);if(d.owned)owned=Object.assign(owned,d.owned);voiceSel=d.voiceSel||'default';charges=scMax();if(d.buffs)buffs=Object.assign(buffs,d.buffs);calOwned=!!d.calOwned;calDays=d.calDays||0;calStart=d.calStart||null;seenTime=d.seenTime||0;shopSeen=Array.isArray(d.shopSeen)?d.shopSeen:[];playSec=d.playSec||0;fbDone=!!d.fbDone;fbClosed=!!d.fbClosed;paper=calOwned&&d.paper==='cal'?'cal':'ticket';boxN=count;boxCount.textContent=boxN.toLocaleString()+' まい'}}catch(e){}})();
+function save(){try{localStorage.setItem('mishin_v1',JSON.stringify({count,meters,mi,seenWt,seenLen,odachin,up,owned,voiceSel,buffs,paper,calOwned,calDays,calStart,seenTime,shopSeen,playSec:Math.round(playSec),fbDone,fbClosed,testSeen,ts:Date.now()}))}catch(e){}}
+(function load(){try{const d=JSON.parse(localStorage.getItem('mishin_v1')||'null');if(d){count=d.count||0;meters=d.meters||0;mi=d.mi||0;seenWt=d.seenWt||0;seenLen=d.seenLen||0;odachin=d.odachin||0;if(d.up)up=Object.assign(up,d.up);if(d.owned)owned=Object.assign(owned,d.owned);voiceSel=d.voiceSel||'default';charges=scMax();if(d.buffs)buffs=Object.assign(buffs,d.buffs);calOwned=!!d.calOwned;calDays=d.calDays||0;calStart=d.calStart||null;seenTime=d.seenTime||0;shopSeen=Array.isArray(d.shopSeen)?d.shopSeen:[];playSec=d.playSec||0;fbDone=!!d.fbDone;fbClosed=!!d.fbClosed;testSeen=!!d.testSeen;paper=calOwned&&d.paper==='cal'?'cal':'ticket';boxN=count;boxCount.textContent=boxN.toLocaleString()+' まい'}}catch(e){}})();
 
 /* ---------- じどう ちぎり機 ---------- */
 let autoBoost=0,autoAcc=0,autoUiT=0,autoSaveT=0,autoDrop=0,offMsg=null;
@@ -758,7 +771,7 @@ up.long=Math.min(up.long,LONG.length-1);
 autoUI();addEventListener('pagehide',()=>save());document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 /* ---------- loop ---------- */
 const fallers=[],shifts=[];let last=performance.now(),ht=0;
-function hintTick(dt,now){const want=view==='tear'&&!dragging&&!busy&&!document.getElementById('splash')&&(count===0||(failStreak>=2&&count<8))&&now-lastInput>(count===0?1100:1600);
+function hintTick(dt,now){const want=view==='tear'&&!dragging&&!busy&&!document.getElementById('splash')&&!document.getElementById('testNote').classList.contains('on')&&(count===0||(failStreak>=2&&count<8))&&now-lastInput>(count===0?1100:1600);
   if(!want){if(ht){ht=0;hand.setAttribute('opacity',0)}return}
   ht+=dt;const T0=.3,T1=1.7,T2=2.25,CY=2.8,c=ht%CY,x0=X0+3,x1=X1-3,e=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
   let k,op=1,lift=0;if(c<T0){k=0;op=c/T0}else if(c<T1){k=e((c-T0)/(T1-T0))}else if(c<T2){k=1;const u=(c-T1)/(T2-T1);lift=u*10;op=1-u}else{hand.setAttribute('opacity',0);return}
@@ -801,6 +814,7 @@ document.getElementById('share').addEventListener('click',()=>{ac();track('share
   if(navigator.share){navigator.share({text,url}).catch(()=>{})}
   else{try{window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url),'_blank','noopener')}catch(e){}}});
 layoutTop();setTimeout(layoutTop,400);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layoutTop);
+document.getElementById('testOk').addEventListener('click',()=>{testSeen=true;save();document.getElementById('testNote').classList.remove('on');lastInput=performance.now();track('test_note_ok')});
 /* ---------- タイトル ---------- */
 (function(){const sp=document.getElementById('splash');if(!sp)return;
   if(count>0)document.getElementById('spCnt').textContent='これまでに '+count.toLocaleString()+' まい ちぎった';
@@ -809,7 +823,7 @@ layoutTop();setTimeout(layoutTop,400);if(document.fonts&&document.fonts.ready)do
     try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}
     const st=document.getElementById('spStub');st.style.transformBox='fill-box';st.style.transformOrigin='center';
     try{st.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},{transform:'translate(40px,260px) rotate(28deg)',opacity:0}],{duration:600,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'})}catch(_){}
-    sp.classList.add('out');if(offMsg)setTimeout(()=>toast('るすのあいだに '+fmtYen(offMsg)+'まい','じどう ちぎり機が はたらいた'),900);lastInput=performance.now();setTimeout(()=>sp.remove(),800)});
+    sp.classList.add('out');if(!testSeen)setTimeout(()=>{document.getElementById('testNote').classList.add('on');document.getElementById('testOk').focus()},700);if(offMsg)setTimeout(()=>toast('るすのあいだに '+fmtYen(offMsg)+'まい','じどう ちぎり機が はたらいた'),900);lastInput=performance.now();setTimeout(()=>sp.remove(),800)});
 })();
 window.__m={set(o){if(o.up)Object.assign(up,o.up);if(o.odachin!=null)odachin=o.odachin;if(o.meters!=null)meters=o.meters;autoUI();hud();coinUI();refreshStrip()},share(){document.getElementById('share').click()},get state(){return{count,meters,combo,busy,lineY:lineY(180),view,seenWt,seenLen,odachin,up,charges,voiceSel,buffs,paper,calOwned,calDays}},setView,give(n){odachin+=n;coinUI()}};
 })();
