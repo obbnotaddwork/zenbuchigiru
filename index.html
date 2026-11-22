@@ -880,7 +880,8 @@ var gst=null,gBusy=false,gLast=0,gErr=0;
 const rid=n=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let s='';const r=crypto.getRandomValues(new Uint8Array(n));for(const x of r)s+=a[x%a.length];return s};
 const MEMB_COL=['#e2574c','#4a8f6a','#3c6fb0','#e5b53a','#9a5fb8','#e08a3c','#3aa3a3','#c46a8a'];
 function coopTotal(){if(!grp||!gst)return null;return gst.total+Math.max(0,meters-grp.sentM)}
-function inviteURL(){return location.origin+location.pathname+'?g='+grp.g}
+const HOME_URL='https://obbnotaddwork.github.io/zenbuchigiru/';
+function inviteURL(){return HOME_URL+'?g='+grp.g}
 async function coopSync(force){if(!grp||gBusy||COOP_API.startsWith('__'))return;const dm=Math.max(0,meters-grp.sentM),dc=Math.max(0,count-grp.sentC);
   const now=performance.now();if(!force&&dm<=0&&now-gLast<60000)return;gBusy=true;const snapM=meters,snapC=count;
   try{const r=await fetch(COOP_API+'/sync',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({g:grp.g,pid:grp.pid,name:grp.name,dm,dc}),keepalive:true});
@@ -923,7 +924,7 @@ document.getElementById('share').addEventListener('click',()=>{ac();track('share
   let text='ミシン目を '+count.toLocaleString()+'まい ちぎった（'+fmtLen(meters)+' ぶん）。\n地球一周まで あと '+leftKm+' km。';
   if(view==='wt')text='ミシン目を '+count.toLocaleString()+'まい ちぎったら、'+(count*GRAM).toLocaleString()+' g に なった。\n地球一周まで あと '+leftKm+' km。';
   if(view==='time'&&calDays>0)text='日めくりを '+calDays.toLocaleString()+'まい ちぎって、'+calDays.toLocaleString()+'にち さかのぼった。';
-  text+='\n#ぜんぶちぎる';const url=location.origin+location.pathname;
+  text+='\n#ぜんぶちぎる';const url=HOME_URL;
   if(navigator.share){navigator.share({text,url}).catch(()=>{})}
   else{try{window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url),'_blank','noopener')}catch(e){}}});
 layoutTop();setTimeout(layoutTop,400);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layoutTop);
