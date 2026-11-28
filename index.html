@@ -904,17 +904,19 @@ function showEnd(){endSeen=true;save();track('world_goal');coopCard.innerHTML='<
 /* ---------- なかまと ちぎる（協力） ---------- */
 const COOP_API=(()=>{const m=location.search.match(/[?&]api=([^&]+)/);return m?decodeURIComponent(m[1]):'https://zenbuchigiru-coop.obbnotaddwork.workers.dev'})();
 var gst=null,gBusy=false,gLast=0,gErr=0;
+var COOP_ON=/[?&]coop=1/.test(location.search);// テストばんは なかま なし（?coop=1 で もどせる）
+if(!COOP_ON){const st=document.createElement('style');st.textContent='#coopPill,#coopBtn,#coopPanel{display:none!important}#earthCard{cursor:default}';document.head.appendChild(st);const ec=document.getElementById('earthCard');ec.removeAttribute('role');ec.removeAttribute('tabindex');ec.removeAttribute('aria-label')}
 const rid=n=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let s='';const r=crypto.getRandomValues(new Uint8Array(n));for(const x of r)s+=a[x%a.length];return s};
 const MEMB_COL=['#e2574c','#4a8f6a','#3c6fb0','#e5b53a','#9a5fb8','#e08a3c','#3aa3a3','#c46a8a'];
-function coopTotal(){if(!grp||!gst)return null;return gst.total+Math.max(0,meters-grp.sentM)}
+function coopTotal(){if(!COOP_ON||!grp||!gst)return null;return gst.total+Math.max(0,meters-grp.sentM)}
 const HOME_URL='https://obbnotaddwork.github.io/zenbuchigiru/';
 function inviteURL(){return HOME_URL+'?g='+grp.g}
-async function coopSync(force){if(!grp||gBusy||COOP_API.startsWith('__'))return;const dm=Math.max(0,meters-grp.sentM),dc=Math.max(0,count-grp.sentC);
+async function coopSync(force){if(!COOP_ON||!grp||gBusy||COOP_API.startsWith('__'))return;const dm=Math.max(0,meters-grp.sentM),dc=Math.max(0,count-grp.sentC);
   const now=performance.now();if(!force&&dm<=0&&now-gLast<60000)return;gBusy=true;const snapM=meters,snapC=count;
   try{const r=await fetch(COOP_API+'/sync',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({g:grp.g,pid:grp.pid,name:grp.name,dm,dc}),keepalive:true});
     const j=await r.json();if(j&&j.members){grp.sentM=snapM;grp.sentC=snapC;gst=j;gErr=0;save();hud();coopPanel();coopPillUI()}else gErr++}catch(e){gErr++}
   gLast=performance.now();gBusy=false}
-let gT=0;function coopTick(dt){if(!grp)return;gT+=dt;if(gT>=30){gT=0;coopSync(false)}}
+let gT=0;function coopTick(dt){if(!COOP_ON||!grp)return;gT+=dt;if(gT>=30){gT=0;coopSync(false)}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)coopSync(true)});
 function coopJoin(g,name){const nm=(name||'').trim().slice(0,10)||'ななし';const pid=grp&&grp.g===g?grp.pid:rid(12);
   grp={g,pid,name:nm,sentM:meters,sentC:count};gst={total:0,members:[]};gmi=0;while(gmi<MILES.length&&meters>=MILES[gmi][0])gmi++;save();coopSync(true).then(()=>{hud();coopPanel()});track('coop_join');hud()}
@@ -943,14 +945,14 @@ function coopPillUI(){const b=document.getElementById('coopPill');if(!b)return;c
   const n=grp&&gst&&gst.members?gst.members.length:0;
   document.getElementById('coopPillTx').textContent=grp?('なかま'+(n?' '+n+'にん':'')):((swOn&&narrow)?'なかま':'なかまと ちぎる');
   b.style.right=swOn?(sw.offsetWidth+18)+'px':'10px';b.classList.toggle('new',!coopSeen&&!grp)}
-function openCoop(){coopSeen=true;save();try{coopPillUI()}catch(e){}if(COOP_API.startsWith('__'))return;if(grp){coopSync(true);dlgManage();return}
+function openCoop(){if(!COOP_ON)return;coopSeen=true;save();try{coopPillUI()}catch(e){}if(COOP_API.startsWith('__'))return;if(grp){coopSync(true);dlgManage();return}
   dlgName('なかまと ちぎる','なかまと ちぎった ながさを あわせて、<br>みんなで ちきゅう いっしゅうを めざします。','なかまを つくる',v=>{coopJoin(rid(6),v);dlgInvite(true)})}
 document.getElementById('coopBtn').addEventListener('click',openCoop);
 document.getElementById('coopPill').addEventListener('click',openCoop);
 addEventListener('resize',()=>{try{coopPillUI()}catch(e){}});setTimeout(()=>{try{coopPillUI()}catch(e){}},0);
 document.getElementById('earthCard').addEventListener('click',openCoop);
 document.getElementById('earthCard').addEventListener('keydown',e=>{if(e.key==='Enter')openCoop()});
-function coopInviteCheck(){const m=location.search.match(/[?&]g=([a-z0-9]{5,10})/);if(!m||COOP_API.startsWith('__'))return;const g=m[1];if(grp&&grp.g===g)return;
+function coopInviteCheck(){if(!COOP_ON)return;const m=location.search.match(/[?&]g=([a-z0-9]{5,10})/);if(!m||COOP_API.startsWith('__'))return;const g=m[1];if(grp&&grp.g===g)return;
   dlgName('なかまに はいる？','さそわれました。なかまと ちぎった ながさを あわせて、<br>みんなで ちきゅう いっしゅうを めざします。','はいる',v=>{coopJoin(g,v);history.replaceState(null,'',location.pathname+location.search.replace(/([?&])g=[^&]*&?/,'$1').replace(/[?&]$/,''));dlgClose();toast('なかまに はいった','いっしょに ちぎろう')},grp?'いまの なかまからは ぬけます':'');}
 /* ---------- シェア ---------- */
 document.getElementById('share').addEventListener('click',()=>{ac();track('share',{view});
