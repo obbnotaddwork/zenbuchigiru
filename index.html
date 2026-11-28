@@ -186,6 +186,7 @@ body{display:flex;justify-content:center}
 .sp-tap{position:relative;font-family:var(--pop);font-size:15px;color:var(--ink);background:var(--paper);padding:9px 18px 8px;border-radius:999px;box-shadow:2px 3px 0 rgba(70,45,20,.22);animation:spB 1.4s ease-in-out infinite}
 @keyframes spB{50%{transform:translateY(-4px)}}
 .sp-cnt{position:relative;font-weight:900;font-size:12px;color:#5b4a38;min-height:1em}
+.sp-note a{color:#5b4a38;text-decoration:underline;padding:6px 2px}
 .sp-note{position:absolute;bottom:calc(14px + var(--sb));left:0;right:0;text-align:center;font-size:10px;font-weight:700;color:#7d6b57}
 #splash.out{animation:spOut .45s .25s ease-in forwards;pointer-events:none}
 @keyframes spOut{to{opacity:0;visibility:hidden}}
@@ -225,7 +226,7 @@ body{display:flex;justify-content:center}
     <text x="210" y="294" text-anchor="middle" font-size="96" fill="#e2574c" font-family="Mochiy Pop One, Hiragino Maru Gothic ProN, sans-serif">ちぎる</text>
   </g></g>
   <rect x="16" y="200" width="12" height="8" rx="1.5" fill="#fbf6ea" stroke="#3a2f25" stroke-width="2" transform="rotate(24 22 204)"/><rect x="4" y="232" width="8" height="6" rx="1.5" fill="#fbf6ea" stroke="#3a2f25" stroke-width="2" transform="rotate(-18 8 235)"/><rect x="396" y="168" width="10" height="7" rx="1.5" fill="#e5b53a" stroke="#3a2f25" stroke-width="2" transform="rotate(40 401 171.5)"/>
-</svg><div class="sp-stamp">テストばん<small>v0.1</small></div></div><div class="sp-tap">タップして はじめる</div><div class="sp-cnt" id="spCnt"></div><div class="sp-note">アクセス解析（Google アナリティクス・Cloudflare）を つかっています</div></div>
+</svg><div class="sp-stamp">テストばん<small>v0.1</small></div></div><div class="sp-tap">タップして はじめる</div><div class="sp-cnt" id="spCnt"></div><div class="sp-note">アクセス解析（Google アナリティクス・Cloudflare）を つかっています ／ <a id="privLink" href="https://obbnotaddwork.github.io/zenbuchigiru/privacy.html" target="_blank" rel="noopener">プライバシー</a></div></div>
   <svg id="vw" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid meet" style="display:none"></svg>
   <nav id="tabs">
     <button data-v="tear" class="on" aria-label="ちぎる"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="6" cy="18" r="3.4" fill="none" stroke="#3a2f25" stroke-width="2.2"/><circle cx="18" cy="18" r="3.4" fill="none" stroke="#3a2f25" stroke-width="2.2"/><path d="M8.5 15.5 L18 3 M15.5 15.5 L6 3" stroke="#3a2f25" stroke-width="2.2" stroke-linecap="round"/></svg>ちぎる</button>
@@ -929,6 +930,7 @@ document.getElementById('share').addEventListener('click',()=>{ac();track('share
   else{try{window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url),'_blank','noopener')}catch(e){}}});
 layoutTop();setTimeout(layoutTop,400);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layoutTop);
 document.getElementById('testOk').addEventListener('click',()=>{testSeen=true;save();document.getElementById('testNote').classList.remove('on');lastInput=performance.now();track('test_note_ok');setTimeout(coopInviteCheck,300)});
+document.getElementById('privLink').addEventListener('pointerdown',e=>e.stopPropagation());
 /* ---------- タイトル ---------- */
 (function(){const sp=document.getElementById('splash');if(!sp)return;
   if(count>0)document.getElementById('spCnt').textContent='これまでに '+count.toLocaleString()+' まい ちぎった';
