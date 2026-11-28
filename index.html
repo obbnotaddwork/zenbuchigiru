@@ -191,6 +191,7 @@ body{display:flex;justify-content:center}
 #testNote button{border:none;background:var(--ink);color:var(--paper);font-family:var(--pop);font-size:14px;padding:9px 22px 8px;border-radius:999px;cursor:pointer;box-shadow:2px 3px 0 rgba(70,45,20,.25)}
 #testNote button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @keyframes spIn{from{opacity:0;transform:translateY(-24px) rotate(-4deg)}}
+.sp-goal{position:relative;margin:-4px 0 12px;font-weight:900;font-size:12px;color:#2f6f4c;background:rgba(255,251,230,.85);padding:4px 10px;border-radius:6px}
 .sp-tap{position:relative;font-family:var(--pop);font-size:15px;color:var(--ink);background:var(--paper);padding:9px 18px 8px;border-radius:999px;box-shadow:2px 3px 0 rgba(70,45,20,.22);animation:spB 1.4s ease-in-out infinite}
 @keyframes spB{50%{transform:translateY(-4px)}}
 .sp-cnt{position:relative;font-weight:900;font-size:12px;color:#5b4a38;min-height:1em}
@@ -221,7 +222,7 @@ body{display:flex;justify-content:center}
   <div id="coopPanel"></div>
   <div id="coopDlg" role="dialog" aria-label="なかまと ちぎる"><div class="card" id="coopCard"></div></div>
   <div id="fvbg"></div><div id="fever"></div><div id="fvStamp"></div>
-  <div id="testNote" role="dialog" aria-label="テストばんの おしらせ"><div class="card"><h2>これは テストばん です</h2><p>きろくが きえたり、<br>ねだんが かわったり します。<br>きになる ところは<br>「かんそう」で おしえてね。</p><button id="testOk">わかった</button></div></div>
+  <div id="testNote" role="dialog" aria-label="テストばんの おしらせ"><div class="card"><h2>これは テストばん です</h2><p>みんなで ちぎった ながさが<br><b style="color:#2f6f4c">ちきゅう いっしゅう</b> したら<br>テストは おしまい。<br>きろくや ねだんは かわるかも。<br>きになる ところは「かんそう」で。</p><button id="testOk">わかった</button></div></div>
   <button id="fbtag" aria-label="かんそうを おくる">かんそう おしえて？<span class="x" aria-label="とじる">×</span></button>
   <button id="share" aria-label="きろくを シェアする"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7" fill="none" stroke="#fbf6ea" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>シェア</button>
   <div id="splash" role="button" aria-label="タップして はじめる"><div class="sp-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 440" id="spSvg">
@@ -235,7 +236,7 @@ body{display:flex;justify-content:center}
     <text x="210" y="294" text-anchor="middle" font-size="96" fill="#e2574c" font-family="Mochiy Pop One, Hiragino Maru Gothic ProN, sans-serif">ちぎる</text>
   </g></g>
   <rect x="16" y="200" width="12" height="8" rx="1.5" fill="#fbf6ea" stroke="#3a2f25" stroke-width="2" transform="rotate(24 22 204)"/><rect x="4" y="232" width="8" height="6" rx="1.5" fill="#fbf6ea" stroke="#3a2f25" stroke-width="2" transform="rotate(-18 8 235)"/><rect x="396" y="168" width="10" height="7" rx="1.5" fill="#e5b53a" stroke="#3a2f25" stroke-width="2" transform="rotate(40 401 171.5)"/>
-</svg><div class="sp-stamp">テストばん<small>v0.1</small></div></div><div class="sp-tap">タップして はじめる</div><div class="sp-cnt" id="spCnt"></div><div class="sp-note">アクセス解析（Google アナリティクス・Cloudflare）を つかっています ／ <a id="privLink" href="https://obbnotaddwork.github.io/zenbuchigiru/privacy.html" target="_blank" rel="noopener">プライバシー</a></div></div>
+</svg><div class="sp-stamp">テストばん<small>v0.1</small></div></div><div class="sp-goal">みんなで ちきゅう いっしゅう したら テスト おしまい</div><div class="sp-tap">タップして はじめる</div><div class="sp-cnt" id="spCnt"></div><div class="sp-note">アクセス解析（Google アナリティクス・Cloudflare）を つかっています ／ <a id="privLink" href="https://obbnotaddwork.github.io/zenbuchigiru/privacy.html" target="_blank" rel="noopener">プライバシー</a></div></div>
   <svg id="vw" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid meet" style="display:none"></svg>
   <nav id="tabs">
     <button data-v="tear" class="on" aria-label="ちぎる"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="6" cy="18" r="3.4" fill="none" stroke="#3a2f25" stroke-width="2.2"/><circle cx="18" cy="18" r="3.4" fill="none" stroke="#3a2f25" stroke-width="2.2"/><path d="M8.5 15.5 L18 3 M15.5 15.5 L6 3" stroke="#3a2f25" stroke-width="2.2" stroke-linecap="round"/></svg>ちぎる</button>
@@ -344,7 +345,7 @@ const hFing=S('g',{},hand);
  S('rect',{x:-5.5,y:-1,width:11,height:30,rx:5.5,fill:sk,stroke:ink,'stroke-width':sw},g);
  S('rect',{x:-3,y:1,width:6,height:7,rx:3,fill:'#f2dccb'},g);
  S('rect',{x:-6,y:43,width:29,height:9,rx:3,fill:'#e2574c',stroke:ink,'stroke-width':sw},g)}
-let failStreak=0,playSec=0,fbDone=false,fbClosed=false,testSeen=false,grp=null,gmi=0,coopSeen=false;
+let failStreak=0,playSec=0,fbDone=false,fbClosed=false,testSeen=false,grp=null,gmi=0,coopSeen=false,wpid=null,wsentM=0,wsentC=0,wmi=0,endSeen=false;var wst=null;
 
 /* ---------- 券 ---------- */
 let odachin=0,up={scissors:0,layers:0,long:0,punch:0,auto:0},owned={default:true},charges=0;
@@ -427,11 +428,12 @@ function setOdo(n){const s=n.toLocaleString();odo.style.fontSize=s.length>=9?'15
   while(odo.children.length>s.length)odo.firstChild.remove();
   [...s].forEach((ch,i)=>{const d=odo.children[i];const k=ch===','?10:+ch;d.classList.toggle('c',ch===',');d.firstChild.style.transform=`translateY(${-k}em)`})}
 function hud(){setOdo(count);document.getElementById('len').textContent=fmtLen(meters)+' ぶん';
-  const gm=coopTotal(),allM=gm!=null?gm:meters;const ec=document.getElementById('earthCard');ec.classList.toggle('coop',gm!=null);document.getElementById('earthLbl').textContent=gm!=null?'みんなで いっしゅう まで':'ちきゅう いっしゅう まで';
+  const gm=coopTotal(),wm=worldTotal(),allM=wm!=null?wm:meters;const ec=document.getElementById('earthCard');ec.classList.toggle('coop',wm!=null);document.getElementById('earthLbl').textContent=wm!=null?'みんなで いっしゅう まで':'ちきゅう いっしゅう まで';
   const leftKm=Math.max(0,EARTH_KM-allM/1000),p=Math.min(100,(allM/1000)/EARTH_KM*100);
-  document.getElementById('left').textContent=leftKm<=0?'いっしゅう たっせい！':'あと '+leftKm.toLocaleString(undefined,{minimumFractionDigits:3,maximumFractionDigits:3})+' km';
+  document.getElementById('left').textContent=leftKm<=0?(wm!=null?'テスト おしまい！':'いっしゅう たっせい！'):'あと '+leftKm.toLocaleString(undefined,{minimumFractionDigits:3,maximumFractionDigits:3})+' km';
   document.getElementById('bari').style.width=Math.max(.5,p)+'%';document.getElementById('barb').style.left=`calc(${Math.max(.5,p)}% - 1px)`;
-  document.getElementById('pct').textContent=p.toFixed(p<.001?7:p<1?5:2)+' % すすんだ';
+  document.getElementById('pct').textContent=p.toFixed(p<.001?7:p<1?5:2)+' %'+(wm!=null?(gm!=null?' ／ なかま '+fmtLen(gm):' ／ あなた '+fmtLen(meters)):' すすんだ');
+  if(wm!=null){let hit=null;while(wmi<WMILES.length&&wm>=WMILES[wmi][0]){hit=WMILES[wmi];wmi++}if(hit&&wst.fresh)setTimeout(()=>toast('みんなで '+hit[1],'ちきゅう いっしゅうまで あと '+Math.max(0,Math.round(EARTH_KM-wm/1000)).toLocaleString()+' km'),3200);if(wst)wst.fresh=true;if(wm>=EARTH_KM*1000&&!endSeen)showEnd()}
   while(mi<MILES.length&&meters>=MILES[mi][0]){toast(MILES[mi][1],MILES[mi][2]);track('landmark',{name:MILES[mi][1]});mi++}
   if(gm!=null&&mi>=0){let hit=null;while(gmi<MILES.length&&gm>=MILES[gmi][0]){if(gm>=MILES[gmi][0]&&meters<MILES[gmi][0])hit=MILES[gmi];gmi++}if(hit)setTimeout(()=>toast('みんなで '+hit[1],'なかまの ちからで とどいた'),2400)}}
 
@@ -834,8 +836,8 @@ function affordable(){return UPS.filter(u=>{const p=nextPrice(u);return p!=null&
 /* 保存（この端末だけ） */
 const REC=/[?&]rec=1/.test(location.search),SKEY=REC?'mishin_rec':'mishin_v1';
 try{if(REC&&(!localStorage.getItem(SKEY)||/[?&]reset=1/.test(location.search)))localStorage.setItem(SKEY,JSON.stringify({count:2380,meters:262.4,mi:7,seenWt:1,seenLen:1,seenTime:1,odachin:60000,up:{scissors:2,layers:2,long:3,punch:2,auto:0},owned:{default:true},testSeen:true,fbDone:true,playSec:900}))}catch(e){}
-function save(){try{localStorage.setItem(SKEY,JSON.stringify({count,meters,mi,seenWt,seenLen,odachin,up,owned,voiceSel,buffs,paper,calOwned,calDays,calStart,seenTime,shopSeen,playSec:Math.round(playSec),fbDone,fbClosed,testSeen,grp,gmi,coopSeen,ts:Date.now()}))}catch(e){}}
-(function load(){try{const d=JSON.parse(localStorage.getItem(SKEY)||'null');if(d){count=d.count||0;meters=d.meters||0;mi=d.mi||0;seenWt=d.seenWt||0;seenLen=d.seenLen||0;odachin=d.odachin||0;if(d.up)up=Object.assign(up,d.up);if(d.owned)owned=Object.assign(owned,d.owned);voiceSel=d.voiceSel||'default';charges=scMax();if(d.buffs)buffs=Object.assign(buffs,d.buffs);calOwned=!!d.calOwned;calDays=d.calDays||0;calStart=d.calStart||null;seenTime=d.seenTime||0;shopSeen=Array.isArray(d.shopSeen)?d.shopSeen:[];playSec=d.playSec||0;fbDone=!!d.fbDone;fbClosed=!!d.fbClosed;testSeen=!!d.testSeen;grp=d.grp&&d.grp.g?d.grp:null;gmi=d.gmi||0;coopSeen=!!d.coopSeen;paper=calOwned&&d.paper==='cal'?'cal':'ticket';boxN=count;boxCount.textContent=boxN.toLocaleString()+' まい'}}catch(e){}})();
+function save(){try{localStorage.setItem(SKEY,JSON.stringify({count,meters,mi,seenWt,seenLen,odachin,up,owned,voiceSel,buffs,paper,calOwned,calDays,calStart,seenTime,shopSeen,playSec:Math.round(playSec),fbDone,fbClosed,testSeen,grp,gmi,coopSeen,wpid,wsentM,wsentC,wmi,endSeen,ts:Date.now()}))}catch(e){}}
+(function load(){try{const d=JSON.parse(localStorage.getItem(SKEY)||'null');if(d){count=d.count||0;meters=d.meters||0;mi=d.mi||0;seenWt=d.seenWt||0;seenLen=d.seenLen||0;odachin=d.odachin||0;if(d.up)up=Object.assign(up,d.up);if(d.owned)owned=Object.assign(owned,d.owned);voiceSel=d.voiceSel||'default';charges=scMax();if(d.buffs)buffs=Object.assign(buffs,d.buffs);calOwned=!!d.calOwned;calDays=d.calDays||0;calStart=d.calStart||null;seenTime=d.seenTime||0;shopSeen=Array.isArray(d.shopSeen)?d.shopSeen:[];playSec=d.playSec||0;fbDone=!!d.fbDone;fbClosed=!!d.fbClosed;testSeen=!!d.testSeen;grp=d.grp&&d.grp.g?d.grp:null;gmi=d.gmi||0;coopSeen=!!d.coopSeen;wpid=d.wpid||null;wsentM=d.wsentM||0;wsentC=d.wsentC||0;wmi=d.wmi||0;endSeen=!!d.endSeen;paper=calOwned&&d.paper==='cal'?'cal':'ticket';boxN=count;boxCount.textContent=boxN.toLocaleString()+' まい'}}catch(e){}})();
 
 /* ---------- じどう ちぎり機 ---------- */
 let autoBoost=0,autoAcc=0,autoUiT=0,autoSaveT=0,autoDrop=0,offMsg=null;
@@ -867,7 +869,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
   fallers.slice().forEach(f=>f(dt));
   for(let i=shifts.length-1;i>=0;i--)if(shifts[i](dt))shifts.splice(i,1);
   for(let i=specks.length-1;i>=0;i--){const p=specks[i];p.t+=dt;p.vy+=500*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;p.el.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.r.toFixed(0)})`);p.el.setAttribute('opacity',Math.max(0,1-p.t/p.life).toFixed(2));if(p.t>p.life){p.el.remove();specks.splice(i,1)}}
-  hintTick(dt,now);playTick(dt,now);coopTick(dt);
+  hintTick(dt,now);playTick(dt,now);coopTick(dt);worldTick(dt);
   requestAnimationFrame(frame)}
 requestAnimationFrame(frame);hud();coinUI();if(paper==='cal'||up.layers||up.long||buffOn('gold')||buffOn('dossari'))refreshStrip();paperUI();
 /* ---------- 計測・感想 ---------- */
@@ -884,6 +886,21 @@ fbtag.addEventListener('click',e=>{if(e.target.classList.contains('x')){fbDone=t
 function playTick(dt,now){if(now-lastInput<30000||(up.auto&&view==='tear'))playSec+=dt;
   if(!fbDone&&!fbClosed&&view==='tear'&&!fbtag.classList.contains('on')&&(playSec>360||count>=300))fbtag.classList.add('on');
   if(fbtag.classList.contains('on')&&view!=='tear')fbtag.classList.remove('on')}
+/* ---------- みんなで ちきゅう いっしゅう（テストの ゴール） ---------- */
+const WMILES=[[42195,'フルマラソン ぶん'],[500000,'東京〜大阪 ぶん'],[3000000,'日本列島 ぶん'],[10018750,'ちきゅう 4ぶんの1'],[20037500,'ちきゅう はんぶん'],[30056250,'ちきゅう 4ぶんの3']];
+function worldTotal(){if(!wst)return null;return wst.m+Math.max(0,meters-wsentM)}
+let wBusy=false,wT=0,wGetT=0;
+async function worldSync(){if(REC||wBusy||COOP_API.startsWith('__'))return;const dm=Math.max(0,meters-wsentM),dc=Math.max(0,count-wsentC);wBusy=true;
+  try{let r;if(dm>0){if(!wpid){wpid=rid(12);save()}const snapM=meters,snapC=count;
+      r=await fetch(COOP_API+'/world',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({pid:wpid,dm,dc}),keepalive:true});const j=await r.json();
+      if(j&&j.goal){wsentM=snapM;wsentC=snapC;const f=wst&&wst.fresh;wst=j;if(f)wst.fresh=true;save()}}
+    else{r=await fetch(COOP_API+'/world');const j=await r.json();if(j&&j.goal){const f=wst&&wst.fresh;wst=j;if(f)wst.fresh=true}}
+    if(!wst.fresh)while(wmi<WMILES.length&&worldTotal()>=WMILES[wmi][0])wmi++;hud()}catch(e){}
+  wBusy=false}
+function worldTick(dt){if(document.hidden)return;wT+=dt;wGetT+=dt;if((wT>=45&&meters>wsentM)||wGetT>=90){wT=0;wGetT=0;worldSync()}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&meters>wsentM)worldSync()});
+function showEnd(){endSeen=true;save();track('world_goal');coopCard.innerHTML='<h2>ちきゅう いっしゅう たっせい！</h2><p>みんなで ちぎった ながさが<br>ちきゅう 1しゅう 40,075 km に<br>とどきました。<br><br>テストばんは これで おしまい。<br>ほんとうに ありがとう！</p><div class="btns"><button class="sub" id="cNo">とじる</button><button class="pri" id="cFb">かんそうを おくる</button></div><p style="color:#a8957a;font-size:11px;margin:10px 0 0">このまま ちぎりつづけても だいじょうぶ</p>';
+  coopDlg.classList.add('on');document.getElementById('cNo').onclick=dlgClose;document.getElementById('cFb').onclick=()=>{dlgClose();const t=document.getElementById('fbtag');if(t){t.classList.add('on');t.click()}}}
 /* ---------- なかまと ちぎる（協力） ---------- */
 const COOP_API=(()=>{const m=location.search.match(/[?&]api=([^&]+)/);return m?decodeURIComponent(m[1]):'https://zenbuchigiru-coop.obbnotaddwork.workers.dev'})();
 var gst=null,gBusy=false,gLast=0,gErr=0;
@@ -916,7 +933,7 @@ function dlgName(title,text,okLabel,onOk,note){coopCard.innerHTML='<h2>'+title+'
   inp.onkeydown=e=>{if(e.key==='Enter')document.getElementById('cOk').click()}}
 function dlgInvite(first){coopCard.innerHTML='<h2>'+(first?'なかまを つくったよ':'なかまを よぶ')+'</h2><p>このリンクを おくると、ひらいた ひとが なかまに はいれます。</p><div class="link">'+esc(inviteURL())+'</div><div class="btns"><button class="sub" id="cNo">とじる</button><button class="pri" id="cSend">リンクを おくる</button></div>';
   coopDlg.classList.add('on');document.getElementById('cNo').onclick=dlgClose;
-  document.getElementById('cSend').onclick=async()=>{const text='「ぜんぶちぎる」（テストばん）で いっしょに ちぎろう。みんなで ちきゅう いっしゅうを めざしてます。';track('coop_invite');
+  document.getElementById('cSend').onclick=async()=>{const text='「ぜんぶちぎる」（テストばん）で いっしょに ちぎろう。みんなで ちきゅう いっしゅうしたら テスト おしまい。';track('coop_invite');
     if(navigator.share){try{await navigator.share({text,url:inviteURL()})}catch(e){}}else{try{await navigator.clipboard.writeText(text+'\n'+inviteURL());document.getElementById('cSend').textContent='コピーしたよ'}catch(e){}}}}
 function dlgManage(){const ms=(gst&&gst.members)||[];coopCard.innerHTML='<h2>なかま '+ms.length+'にん</h2><p>みんなで ちぎった ながさ<br><b style="font-family:var(--pop);font-weight:400;font-size:20px;color:#2f6f4c">'+fmtLen(coopTotal()||0)+'</b></p><div class="btns"><button class="sub" id="cNo">とじる</button><button class="pri" id="cInv">なかまを よぶ</button></div><div class="btns" style="margin-top:8px"><button class="warn" id="cLeave">なかまから ぬける</button></div>';
   coopDlg.classList.add('on');document.getElementById('cNo').onclick=dlgClose;document.getElementById('cInv').onclick=()=>dlgInvite(false);
@@ -941,7 +958,7 @@ document.getElementById('share').addEventListener('click',()=>{ac();track('share
   let text='ミシン目を '+count.toLocaleString()+'まい ちぎった（'+fmtLen(meters)+' ぶん）。\n地球一周まで あと '+leftKm+' km。';
   if(view==='wt')text='ミシン目を '+count.toLocaleString()+'まい ちぎったら、'+(count*GRAM).toLocaleString()+' g に なった。\n地球一周まで あと '+leftKm+' km。';
   if(view==='time'&&calDays>0)text='日めくりを '+calDays.toLocaleString()+'まい ちぎって、'+calDays.toLocaleString()+'にち さかのぼった。';
-  text+='\n#ぜんぶちぎる';const url=HOME_URL;
+  text+='\nみんなで 地球一周したら テスト終了。\n#ぜんぶちぎる';const url=HOME_URL;
   if(navigator.share){navigator.share({text,url}).catch(()=>{})}
   else{try{window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url),'_blank','noopener')}catch(e){}}});
 layoutTop();setTimeout(layoutTop,400);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layoutTop);
@@ -955,9 +972,9 @@ document.getElementById('privLink').addEventListener('pointerdown',e=>e.stopProp
     try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}
     const st=document.getElementById('spStub');st.style.transformBox='fill-box';st.style.transformOrigin='center';
     try{st.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},{transform:'translate(40px,260px) rotate(28deg)',opacity:0}],{duration:600,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'})}catch(_){}
-    sp.classList.add('out');if(!testSeen)setTimeout(()=>{document.getElementById('testNote').classList.add('on');document.getElementById('testOk').focus()},700);else setTimeout(coopInviteCheck,700);if(grp)coopSync(true);if(offMsg)setTimeout(()=>toast('るすのあいだに '+fmtYen(offMsg)+'まい','じどう ちぎり機が はたらいた'),900);lastInput=performance.now();setTimeout(()=>sp.remove(),800)});
+    sp.classList.add('out');if(!testSeen)setTimeout(()=>{document.getElementById('testNote').classList.add('on');document.getElementById('testOk').focus()},700);else setTimeout(coopInviteCheck,700);if(grp)coopSync(true);worldSync();if(offMsg)setTimeout(()=>toast('るすのあいだに '+fmtYen(offMsg)+'まい','じどう ちぎり機が はたらいた'),900);lastInput=performance.now();setTimeout(()=>sp.remove(),800)});
 })();
-window.__m={sync(){return coopSync(true)},grp(){return grp?{g:grp.g,name:grp.name}:null},set(o){if(o.up)Object.assign(up,o.up);if(o.buffs)Object.assign(buffs,o.buffs);if(o.odachin!=null)odachin=o.odachin;if(o.meters!=null)meters=o.meters;autoUI();hud();coinUI();refreshStrip()},share(){document.getElementById('share').click()},get state(){return{count,meters,combo,busy,lineY:lineY(180),view,seenWt,seenLen,odachin,up,charges,voiceSel,buffs,paper,calOwned,calDays}},setView,give(n){odachin+=n;coinUI()}};
+window.__m={sync(){return coopSync(true)},grp(){return grp?{g:grp.g,name:grp.name}:null},set(o){if(o.up)Object.assign(up,o.up);if(o.buffs)Object.assign(buffs,o.buffs);if(o.odachin!=null)odachin=o.odachin;if(o.meters!=null)meters=o.meters;autoUI();hud();coinUI();refreshStrip()},share(){document.getElementById('share').click()},get state(){return{count,meters,combo,busy,lineY:lineY(180),view,seenWt,seenLen,odachin,up,charges,voiceSel,buffs,paper,calOwned,calDays}},setView,give(n){odachin+=n;coinUI()},world(){return worldSync()},get wst(){return wst}};
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8895f0ffdfae4380af7a06975e41be21"}'></script><!-- End Cloudflare Web Analytics -->
