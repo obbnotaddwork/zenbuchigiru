@@ -139,6 +139,14 @@ body{display:flex;justify-content:center}
 .earth{pointer-events:auto;cursor:pointer}
 .earth.coop{box-shadow:0 0 0 3px #4a8f6a,3px 4px 0 3px rgba(70,45,20,.22)}
 .earth.coop .lbl{color:#2f6f4c}
+#coopPill{position:absolute;right:10px;top:calc(96px + var(--st));z-index:3;display:none;align-items:center;gap:5px;border:none;background:#4a8f6a;color:#fff;font-family:var(--pop);font-size:12px;line-height:1;padding:7px 12px 6px 9px;border-radius:999px;box-shadow:2px 3px 0 rgba(70,45,20,.25);cursor:pointer;white-space:nowrap}
+#coopPill:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(70,45,20,.25)}
+#coopPill:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#coopPill .dot{position:absolute;right:-3px;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--paper);display:none}
+#coopPill.new .dot{display:block}
+#coopPill.new{animation:cpPulse 1.8s ease-in-out infinite}
+@keyframes cpPulse{50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){#coopPill.new{animation:none}}
 #coopBtn{position:absolute;left:12px;top:calc(12px + var(--st));z-index:5;display:none;align-items:center;gap:6px;border:none;background:#4a8f6a;color:#fff;font-family:var(--pop);font-size:12px;padding:8px 13px 7px;border-radius:999px;box-shadow:2px 3px 0 rgba(70,45,20,.25);cursor:pointer}
 #coopBtn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 #coopPanel{position:absolute;left:12px;right:12px;bottom:calc(84px + var(--sb));z-index:5;display:none;background:var(--paper);border-radius:12px;padding:10px 12px 8px;box-shadow:3px 4px 0 rgba(70,45,20,.22)}
@@ -208,6 +216,7 @@ body{display:flex;justify-content:center}
   <div id="buffs"></div>
   <div id="glow"></div>
   <div id="toast"></div>
+  <button id="coopPill" aria-label="なかまと ちぎる"><svg width="15" height="14" viewBox="0 0 24 22" aria-hidden="true"><circle cx="8" cy="7" r="4" fill="#fff"/><circle cx="17" cy="8" r="3.2" fill="#fff"/><path d="M1 20c0-4 3-7 7-7s7 3 7 7M13 20c.4-3 2-5 4.5-5S22 17 23 20" fill="#fff"/></svg><span id="coopPillTx">なかまと ちぎる</span><i class="dot"></i></button>
   <button id="coopBtn" aria-label="なかまと ちぎる"><svg width="15" height="14" viewBox="0 0 24 22" aria-hidden="true"><circle cx="8" cy="7" r="4" fill="#fff"/><circle cx="17" cy="8" r="3.2" fill="#fff"/><path d="M1 20c0-4 3-7 7-7s7 3 7 7M13 20c.4-3 2-5 4.5-5S22 17 23 20" fill="#fff"/></svg>なかま</button>
   <div id="coopPanel"></div>
   <div id="coopDlg" role="dialog" aria-label="なかまと ちぎる"><div class="card" id="coopCard"></div></div>
@@ -335,7 +344,7 @@ const hFing=S('g',{},hand);
  S('rect',{x:-5.5,y:-1,width:11,height:30,rx:5.5,fill:sk,stroke:ink,'stroke-width':sw},g);
  S('rect',{x:-3,y:1,width:6,height:7,rx:3,fill:'#f2dccb'},g);
  S('rect',{x:-6,y:43,width:29,height:9,rx:3,fill:'#e2574c',stroke:ink,'stroke-width':sw},g)}
-let failStreak=0,playSec=0,fbDone=false,fbClosed=false,testSeen=false,grp=null,gmi=0;
+let failStreak=0,playSec=0,fbDone=false,fbClosed=false,testSeen=false,grp=null,gmi=0,coopSeen=false;
 
 /* ---------- 券 ---------- */
 let odachin=0,up={scissors:0,layers:0,long:0,punch:0,auto:0},owned={default:true},charges=0;
@@ -621,7 +630,7 @@ function upIcon(g,k){if(k==='au'){S('rect',{x:-12,y:-6,width:24,height:15,rx:3,f
   else{S('rect',{x:-15,y:-7,width:30,height:14,rx:2,fill:'#fbf6ea',stroke:'#3a2f25','stroke-width':1.6},g);S('path',{d:'M-10 0 h20 M6-4 l4 4 -4 4 M-6-4 l-4 4 4 4',stroke:'#e2574c','stroke-width':1.8,fill:'none','stroke-linecap':'round'},g)}}
 function refreshStrip(){if(paper==='cal'){buildSheets();return}const ys=tickets.map(t=>t.yTop),n0=tickets[0].n;let bot=tickets[0].bot;tickets.forEach(t=>t.g.remove());tickets=[];serial=n0-1;
   ys.forEach(y=>{const t=makeTicket(bot,y);bot=t.top;tickets.push(t)});tickets.slice().reverse().forEach(t=>stripL.appendChild(t.g));fibers.setAttribute('points','')}
-function paperUI(){const sw=document.getElementById('paperSw');sw.style.display=calOwned&&view==='tear'?'flex':'none';sw.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===paper));tabBtns.time.style.display=calOwned?'':'none'}
+function paperUI(){const sw=document.getElementById('paperSw');sw.style.display=calOwned&&view==='tear'?'flex':'none';try{coopPillUI()}catch(e){}sw.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===paper));tabBtns.time.style.display=calOwned?'':'none'}
 document.querySelectorAll('#paperSw button').forEach(b=>b.addEventListener('click',()=>{if(busy||dragging||b.dataset.p===paper)return;ac();paper=b.dataset.p;sfx.page();buildSheets();paperUI();save()}));
 const ds=iso=>Math.round((new Date(isoToday()+'T00:00:00')-new Date(iso+'T00:00:00'))/864e5);
 const yrs=y=>Math.round((new Date().getFullYear()-y)*365.2425);
@@ -825,8 +834,8 @@ function affordable(){return UPS.filter(u=>{const p=nextPrice(u);return p!=null&
 /* 保存（この端末だけ） */
 const REC=/[?&]rec=1/.test(location.search),SKEY=REC?'mishin_rec':'mishin_v1';
 try{if(REC&&(!localStorage.getItem(SKEY)||/[?&]reset=1/.test(location.search)))localStorage.setItem(SKEY,JSON.stringify({count:2380,meters:262.4,mi:7,seenWt:1,seenLen:1,seenTime:1,odachin:60000,up:{scissors:2,layers:2,long:3,punch:2,auto:0},owned:{default:true},testSeen:true,fbDone:true,playSec:900}))}catch(e){}
-function save(){try{localStorage.setItem(SKEY,JSON.stringify({count,meters,mi,seenWt,seenLen,odachin,up,owned,voiceSel,buffs,paper,calOwned,calDays,calStart,seenTime,shopSeen,playSec:Math.round(playSec),fbDone,fbClosed,testSeen,grp,gmi,ts:Date.now()}))}catch(e){}}
-(function load(){try{const d=JSON.parse(localStorage.getItem(SKEY)||'null');if(d){count=d.count||0;meters=d.meters||0;mi=d.mi||0;seenWt=d.seenWt||0;seenLen=d.seenLen||0;odachin=d.odachin||0;if(d.up)up=Object.assign(up,d.up);if(d.owned)owned=Object.assign(owned,d.owned);voiceSel=d.voiceSel||'default';charges=scMax();if(d.buffs)buffs=Object.assign(buffs,d.buffs);calOwned=!!d.calOwned;calDays=d.calDays||0;calStart=d.calStart||null;seenTime=d.seenTime||0;shopSeen=Array.isArray(d.shopSeen)?d.shopSeen:[];playSec=d.playSec||0;fbDone=!!d.fbDone;fbClosed=!!d.fbClosed;testSeen=!!d.testSeen;grp=d.grp&&d.grp.g?d.grp:null;gmi=d.gmi||0;paper=calOwned&&d.paper==='cal'?'cal':'ticket';boxN=count;boxCount.textContent=boxN.toLocaleString()+' まい'}}catch(e){}})();
+function save(){try{localStorage.setItem(SKEY,JSON.stringify({count,meters,mi,seenWt,seenLen,odachin,up,owned,voiceSel,buffs,paper,calOwned,calDays,calStart,seenTime,shopSeen,playSec:Math.round(playSec),fbDone,fbClosed,testSeen,grp,gmi,coopSeen,ts:Date.now()}))}catch(e){}}
+(function load(){try{const d=JSON.parse(localStorage.getItem(SKEY)||'null');if(d){count=d.count||0;meters=d.meters||0;mi=d.mi||0;seenWt=d.seenWt||0;seenLen=d.seenLen||0;odachin=d.odachin||0;if(d.up)up=Object.assign(up,d.up);if(d.owned)owned=Object.assign(owned,d.owned);voiceSel=d.voiceSel||'default';charges=scMax();if(d.buffs)buffs=Object.assign(buffs,d.buffs);calOwned=!!d.calOwned;calDays=d.calDays||0;calStart=d.calStart||null;seenTime=d.seenTime||0;shopSeen=Array.isArray(d.shopSeen)?d.shopSeen:[];playSec=d.playSec||0;fbDone=!!d.fbDone;fbClosed=!!d.fbClosed;testSeen=!!d.testSeen;grp=d.grp&&d.grp.g?d.grp:null;gmi=d.gmi||0;coopSeen=!!d.coopSeen;paper=calOwned&&d.paper==='cal'?'cal':'ticket';boxN=count;boxCount.textContent=boxN.toLocaleString()+' まい'}}catch(e){}})();
 
 /* ---------- じどう ちぎり機 ---------- */
 let autoBoost=0,autoAcc=0,autoUiT=0,autoSaveT=0,autoDrop=0,offMsg=null;
@@ -886,13 +895,13 @@ function inviteURL(){return HOME_URL+'?g='+grp.g}
 async function coopSync(force){if(!grp||gBusy||COOP_API.startsWith('__'))return;const dm=Math.max(0,meters-grp.sentM),dc=Math.max(0,count-grp.sentC);
   const now=performance.now();if(!force&&dm<=0&&now-gLast<60000)return;gBusy=true;const snapM=meters,snapC=count;
   try{const r=await fetch(COOP_API+'/sync',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({g:grp.g,pid:grp.pid,name:grp.name,dm,dc}),keepalive:true});
-    const j=await r.json();if(j&&j.members){grp.sentM=snapM;grp.sentC=snapC;gst=j;gErr=0;save();hud();coopPanel()}else gErr++}catch(e){gErr++}
+    const j=await r.json();if(j&&j.members){grp.sentM=snapM;grp.sentC=snapC;gst=j;gErr=0;save();hud();coopPanel();coopPillUI()}else gErr++}catch(e){gErr++}
   gLast=performance.now();gBusy=false}
 let gT=0;function coopTick(dt){if(!grp)return;gT+=dt;if(gT>=30){gT=0;coopSync(false)}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)coopSync(true)});
 function coopJoin(g,name){const nm=(name||'').trim().slice(0,10)||'ななし';const pid=grp&&grp.g===g?grp.pid:rid(12);
   grp={g,pid,name:nm,sentM:meters,sentC:count};gst={total:0,members:[]};gmi=0;while(gmi<MILES.length&&meters>=MILES[gmi][0])gmi++;save();coopSync(true).then(()=>{hud();coopPanel()});track('coop_join');hud()}
-function coopLeave(){grp=null;gst=null;save();hud();coopPanel();track('coop_leave')}
+function coopLeave(){grp=null;gst=null;save();hud();coopPanel();coopPillUI();track('coop_leave')}
 function coopPanel(){const p=document.getElementById('coopPanel');if(view!=='len'||!grp){p.style.display='none';return}
   const ms=(gst&&gst.members)||[];const tot=Math.max(1,...ms.map(m=>m.m));
   p.innerHTML='<h3>なかまの ちぎった ながさ<span>'+ms.length+'にん</span></h3>'+(ms.length?ms.slice(0,6).map((m,i)=>'<div class="cm'+(m.me?' me':'')+'"><span class="nm"></span><span class="bar"><i style="width:'+Math.max(2,m.m/tot*100)+'%;background:'+MEMB_COL[i%MEMB_COL.length]+'"></i></span><span class="v">'+fmtLen(m.m)+'</span></div>').join(''):'<div class="cm"><span class="nm">よみこみちゅう…</span></div>');
@@ -912,9 +921,16 @@ function dlgInvite(first){coopCard.innerHTML='<h2>'+(first?'なかまを つく�
 function dlgManage(){const ms=(gst&&gst.members)||[];coopCard.innerHTML='<h2>なかま '+ms.length+'にん</h2><p>みんなで ちぎった ながさ<br><b style="font-family:var(--pop);font-weight:400;font-size:20px;color:#2f6f4c">'+fmtLen(coopTotal()||0)+'</b></p><div class="btns"><button class="sub" id="cNo">とじる</button><button class="pri" id="cInv">なかまを よぶ</button></div><div class="btns" style="margin-top:8px"><button class="warn" id="cLeave">なかまから ぬける</button></div>';
   coopDlg.classList.add('on');document.getElementById('cNo').onclick=dlgClose;document.getElementById('cInv').onclick=()=>dlgInvite(false);
   document.getElementById('cLeave').onclick=()=>{coopCard.innerHTML='<h2>ほんとうに ぬける？</h2><p>じぶんが ちぎった ぶんは、なかまの ごうけいに のこります。</p><div class="btns"><button class="sub" id="cNo">やめる</button><button class="pri" id="cYes" style="background:var(--red)">ぬける</button></div>';document.getElementById('cNo').onclick=dlgManage;document.getElementById('cYes').onclick=()=>{coopLeave();dlgClose()}}}
-function openCoop(){if(COOP_API.startsWith('__'))return;if(grp){coopSync(true);dlgManage();return}
+function coopPillUI(){const b=document.getElementById('coopPill');if(!b)return;const on=view==='tear'&&!COOP_API.startsWith('__');b.style.display=on?'inline-flex':'none';if(!on)return;
+  const sw=document.getElementById('paperSw'),swOn=sw.style.display==='flex',narrow=innerWidth<380;
+  const n=grp&&gst&&gst.members?gst.members.length:0;
+  document.getElementById('coopPillTx').textContent=grp?('なかま'+(n?' '+n+'にん':'')):((swOn&&narrow)?'なかま':'なかまと ちぎる');
+  b.style.right=swOn?(sw.offsetWidth+18)+'px':'10px';b.classList.toggle('new',!coopSeen&&!grp)}
+function openCoop(){coopSeen=true;save();try{coopPillUI()}catch(e){}if(COOP_API.startsWith('__'))return;if(grp){coopSync(true);dlgManage();return}
   dlgName('なかまと ちぎる','なかまと ちぎった ながさを あわせて、<br>みんなで ちきゅう いっしゅうを めざします。','なかまを つくる',v=>{coopJoin(rid(6),v);dlgInvite(true)})}
 document.getElementById('coopBtn').addEventListener('click',openCoop);
+document.getElementById('coopPill').addEventListener('click',openCoop);
+addEventListener('resize',()=>{try{coopPillUI()}catch(e){}});setTimeout(()=>{try{coopPillUI()}catch(e){}},0);
 document.getElementById('earthCard').addEventListener('click',openCoop);
 document.getElementById('earthCard').addEventListener('keydown',e=>{if(e.key==='Enter')openCoop()});
 function coopInviteCheck(){const m=location.search.match(/[?&]g=([a-z0-9]{5,10})/);if(!m||COOP_API.startsWith('__'))return;const g=m[1];if(grp&&grp.g===g)return;
