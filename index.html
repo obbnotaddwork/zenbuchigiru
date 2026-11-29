@@ -139,6 +139,16 @@ body{display:flex;justify-content:center}
 .earth{pointer-events:auto;cursor:pointer}
 .earth.coop{box-shadow:0 0 0 3px #4a8f6a,3px 4px 0 3px rgba(70,45,20,.22)}
 .earth.coop .lbl{color:#2f6f4c}
+.earth{position:relative}.earth .chev{position:absolute;right:6px;top:4px;font-family:var(--pop);font-size:14px;color:#4a8f6a;line-height:1}
+#coopDlg .wbig{font-family:var(--pop);font-size:24px;color:#2f6f4c;line-height:1.2;margin:2px 0 2px}
+#coopDlg .wsub{font-weight:900;font-size:11.5px;color:#8a7760;margin-bottom:12px}
+#coopDlg .wbar{position:relative;height:12px;border-radius:6px;background:#9cc5a8;overflow:hidden;margin:4px 0 6px}
+#coopDlg .wbar i{position:absolute;left:0;top:0;bottom:0;background:var(--red);min-width:3px}
+#coopDlg .wleg{display:flex;justify-content:space-between;font-weight:900;font-size:11px;color:#8a7760;margin-bottom:10px}
+#coopDlg .wleg b{color:var(--red)}
+#coopDlg .wrow{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px dashed #d8c9ad;padding:7px 2px;font-weight:900;font-size:12.5px;color:#5b4a38}
+#coopDlg .wrow b{font-family:var(--pop);font-weight:400;font-size:15px;color:var(--ink)}
+#coopDlg .wrow.me b{color:var(--red)}
 #coopPill{position:absolute;right:10px;top:calc(96px + var(--st));z-index:3;display:none;align-items:center;gap:5px;border:none;background:#4a8f6a;color:#fff;font-family:var(--pop);font-size:12px;line-height:1;padding:7px 12px 6px 9px;border-radius:999px;box-shadow:2px 3px 0 rgba(70,45,20,.25);cursor:pointer;white-space:nowrap}
 #coopPill:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(70,45,20,.25)}
 #coopPill:focus-visible{outline:3px solid var(--red);outline-offset:2px}
@@ -209,7 +219,7 @@ body{display:flex;justify-content:center}
     <div class="stub"><div class="lbl">ちぎった</div><div class="row"><div class="odo" id="odo"></div><span class="unit">まい</span></div><div class="sub" id="len">0.00 m</div></div>
     <div class="earth" id="earthCard" role="button" tabindex="0" aria-label="なかまと ちぎる">
       <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#7fb3d9"/><path d="M8 8c3 1 4 4 3 6s1 4 4 4 2 4 0 6M18 4c0 3 3 4 5 4s3 3 3 5M20 20c2-1 4 0 5 2" fill="#5f9e6e" stroke="#5f9e6e" stroke-width="2.5" stroke-linecap="round"/><circle cx="15" cy="15" r="13" fill="none" stroke="#3a2f25" stroke-width="2"/></svg>
-      <div style="flex:1;min-width:0"><div class="lbl" id="earthLbl">ちきゅう いっしゅう まで</div><div class="km" id="left">40,075.000 km</div><div class="track"><i id="bari"></i><b id="barb"></b></div><div class="pct" id="pct">0.000000 %</div></div>
+      <div style="flex:1;min-width:0"><div class="lbl" id="earthLbl">ちきゅう いっしゅう まで</div><div class="km" id="left">40,075.000 km</div><div class="track"><i id="bari"></i><b id="barb"></b></div><div class="pct" id="pct">0.000000 %</div></div><span class="chev" aria-hidden="true">›</span>
     </div>
   </div>
   <div id="coin" class="coinchip"><i></i><span id="coinv">0</span>えん</div>
@@ -899,13 +909,30 @@ async function worldSync(){if(REC||wBusy||COOP_API.startsWith('__'))return;const
   wBusy=false}
 function worldTick(dt){if(document.hidden)return;wT+=dt;wGetT+=dt;if((wT>=45&&meters>wsentM)||wGetT>=90){wT=0;wGetT=0;worldSync()}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&meters>wsentM)worldSync()});
+function fmtPct(p){return p>=10?p.toFixed(1)+' %':p>=1?p.toFixed(2)+' %':p>=.01?p.toFixed(3)+' %':p>0?'0.01 % みまん':'0 %'}
+var worldOpen=false;
+function renderWorld(){if(!worldOpen)return;const wm=worldTotal();if(wm==null){coopCard.innerHTML='<h2>みんなの きろく</h2><p>よみこみちゅう…<br>（つながらない ときは あとで みてね）</p><div class="btns"><button class="sub" id="cNo">とじる</button></div>';document.getElementById('cNo').onclick=()=>{worldOpen=false;dlgClose()};return}
+  const tot=Math.max(wm,meters),share=tot>0?Math.min(100,meters/tot*100):0,wc=(wst.c||0)+Math.max(0,count-wsentC),n=Math.max(1,wst.n||1),me=wst.me;
+  const leftKm=Math.max(0,EARTH_KM-wm/1000);
+  coopCard.innerHTML='<h2>みんなで ちぎった ながさ</h2><div class="wbig">'+fmtLen(wm)+'</div><div class="wsub">'+(leftKm<=0?'ちきゅう いっしゅう たっせい！':'ちきゅう いっしゅう まで あと '+Math.round(leftKm).toLocaleString()+' km')+'</div>'
+   +'<div class="wbar"><i style="width:'+share+'%"></i></div><div class="wleg"><b>あなた '+fmtPct(share)+'</b><span>ほかの みんな</span></div>'
+   +'<div class="wrow"><span>ちぎった ひと</span><b>'+n.toLocaleString()+' にん</b></div>'
+   +'<div class="wrow"><span>みんなの まいすう</span><b>'+wc.toLocaleString()+' まい</b></div>'
+   +'<div class="wrow me"><span>あなたの ながさ</span><b>'+fmtLen(meters)+'</b></div>'
+   +(me&&me.rank?'<div class="wrow me"><span>ながさの じゅんい</span><b>'+me.rank.toLocaleString()+' い / '+n.toLocaleString()+' にん</b></div>':'')
+   +'<div class="btns" style="margin-top:12px"><button class="sub" id="cNo">とじる</button><button class="pri" id="cInv">ともだちを よぶ</button></div>';
+  document.getElementById('cNo').onclick=()=>{worldOpen=false;dlgClose()};
+  document.getElementById('cInv').onclick=async()=>{track('world_invite');const text='「ぜんぶちぎる」（テストばん）で いっしょに ちぎろう。みんなで 地球一周したら テスト おしまい。';if(navigator.share){try{await navigator.share({text,url:HOME_URL})}catch(e){}}else{try{await navigator.clipboard.writeText(text+'\n'+HOME_URL);document.getElementById('cInv').textContent='コピーしたよ'}catch(e){}}}}
+async function openWorld(){if(COOP_API.startsWith('__'))return;worldOpen=true;track('open_view',{view:'world'});coopDlg.classList.add('on');renderWorld();
+  try{if(meters>wsentM)await worldSync();if(REC)return;const r=await fetch(COOP_API+'/world'+(wpid?'?pid='+wpid:''));const j=await r.json();if(j&&j.goal){const f=wst&&wst.fresh;wst=j;if(f)wst.fresh=true;hud()}}catch(e){}
+  renderWorld()}
 function showEnd(){endSeen=true;save();track('world_goal');coopCard.innerHTML='<h2>ちきゅう いっしゅう たっせい！</h2><p>みんなで ちぎった ながさが<br>ちきゅう 1しゅう 40,075 km に<br>とどきました。<br><br>テストばんは これで おしまい。<br>ほんとうに ありがとう！</p><div class="btns"><button class="sub" id="cNo">とじる</button><button class="pri" id="cFb">かんそうを おくる</button></div><p style="color:#a8957a;font-size:11px;margin:10px 0 0">このまま ちぎりつづけても だいじょうぶ</p>';
   coopDlg.classList.add('on');document.getElementById('cNo').onclick=dlgClose;document.getElementById('cFb').onclick=()=>{dlgClose();const t=document.getElementById('fbtag');if(t){t.classList.add('on');t.click()}}}
 /* ---------- なかまと ちぎる（協力） ---------- */
 const COOP_API=(()=>{const m=location.search.match(/[?&]api=([^&]+)/);return m?decodeURIComponent(m[1]):'https://zenbuchigiru-coop.obbnotaddwork.workers.dev'})();
 var gst=null,gBusy=false,gLast=0,gErr=0;
 var COOP_ON=/[?&]coop=1/.test(location.search);// テストばんは なかま なし（?coop=1 で もどせる）
-if(!COOP_ON){const st=document.createElement('style');st.textContent='#coopPill,#coopBtn,#coopPanel{display:none!important}#earthCard{cursor:default}';document.head.appendChild(st);const ec=document.getElementById('earthCard');ec.removeAttribute('role');ec.removeAttribute('tabindex');ec.removeAttribute('aria-label')}
+if(!COOP_ON){const st=document.createElement('style');st.textContent='#coopPill,#coopBtn,#coopPanel{display:none!important}';document.head.appendChild(st);document.getElementById('earthCard').setAttribute('aria-label','みんなの きろくを みる')}
 const rid=n=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let s='';const r=crypto.getRandomValues(new Uint8Array(n));for(const x of r)s+=a[x%a.length];return s};
 const MEMB_COL=['#e2574c','#4a8f6a','#3c6fb0','#e5b53a','#9a5fb8','#e08a3c','#3aa3a3','#c46a8a'];
 function coopTotal(){if(!COOP_ON||!grp||!gst)return null;return gst.total+Math.max(0,meters-grp.sentM)}
@@ -926,7 +953,7 @@ function coopPanel(){const p=document.getElementById('coopPanel');if(view!=='len
   p.innerHTML='<h3>なかまの ちぎった ながさ<span>'+ms.length+'にん</span></h3>'+(ms.length?ms.slice(0,6).map((m,i)=>'<div class="cm'+(m.me?' me':'')+'"><span class="nm"></span><span class="bar"><i style="width:'+Math.max(2,m.m/tot*100)+'%;background:'+MEMB_COL[i%MEMB_COL.length]+'"></i></span><span class="v">'+fmtLen(m.m)+'</span></div>').join(''):'<div class="cm"><span class="nm">よみこみちゅう…</span></div>');
   p.querySelectorAll('.cm .nm').forEach((el,i)=>{if(ms[i])el.textContent=ms[i].name});p.style.display='block'}
 const coopDlg=document.getElementById('coopDlg'),coopCard=document.getElementById('coopCard');
-function dlgClose(){coopDlg.classList.remove('on');lastInput=performance.now()}
+function dlgClose(){worldOpen=false;coopDlg.classList.remove('on');lastInput=performance.now()}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function dlgName(title,text,okLabel,onOk,note){coopCard.innerHTML='<h2>'+title+'</h2><p>'+text+'</p>'+(note?'<p style="color:#a8957a;font-size:11px;margin-top:-6px">'+note+'</p>':'')+'<input id="cName" maxlength="10" placeholder="なまえ（10もじまで）" autocomplete="nickname"><div class="err" id="cErr"></div><div class="btns"><button class="sub" id="cNo">やめておく</button><button class="pri" id="cOk">'+okLabel+'</button></div>';
   const inp=document.getElementById('cName');inp.value=grp?grp.name:'';coopDlg.classList.add('on');setTimeout(()=>inp.focus(),60);
@@ -950,8 +977,8 @@ function openCoop(){if(!COOP_ON)return;coopSeen=true;save();try{coopPillUI()}cat
 document.getElementById('coopBtn').addEventListener('click',openCoop);
 document.getElementById('coopPill').addEventListener('click',openCoop);
 addEventListener('resize',()=>{try{coopPillUI()}catch(e){}});setTimeout(()=>{try{coopPillUI()}catch(e){}},0);
-document.getElementById('earthCard').addEventListener('click',openCoop);
-document.getElementById('earthCard').addEventListener('keydown',e=>{if(e.key==='Enter')openCoop()});
+document.getElementById('earthCard').addEventListener('click',()=>{if(COOP_ON)openCoop();else openWorld()});
+document.getElementById('earthCard').addEventListener('keydown',e=>{if(e.key==='Enter'){if(COOP_ON)openCoop();else openWorld()}});
 function coopInviteCheck(){if(!COOP_ON)return;const m=location.search.match(/[?&]g=([a-z0-9]{5,10})/);if(!m||COOP_API.startsWith('__'))return;const g=m[1];if(grp&&grp.g===g)return;
   dlgName('なかまに はいる？','さそわれました。なかまと ちぎった ながさを あわせて、<br>みんなで ちきゅう いっしゅうを めざします。','はいる',v=>{coopJoin(g,v);history.replaceState(null,'',location.pathname+location.search.replace(/([?&])g=[^&]*&?/,'$1').replace(/[?&]$/,''));dlgClose();toast('なかまに はいった','いっしょに ちぎろう')},grp?'いまの なかまからは ぬけます':'');}
 /* ---------- シェア ---------- */
